@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Memories – Jenny</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Vast+Shadow&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/buzz/1.2.0/buzz.min.js"></script>
+  <style>
+    :root{
+      --bg:#ffc567;         
+      --card-bg:rgba(255,255,255,.65);
+      --radius:20px; 
+      --max:980px;
+    }
+    *,*::before,*::after{ box-sizing:border-box }
+    body{
+      margin:0;
+      background:var(--bg);
+      font-family:'Alfa Slab One',system-ui,sans-serif;
+      min-height:100vh;
+      display:grid;             
+      place-items:center;       
+      transition: background-color .25s ease; 
+    }
+    .grid{
+      width:100%;
+      max-width:var(--max);
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      padding:16px;
+    }
+    @media (max-width:840px){ .grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+    @media (max-width:520px){ .grid{ grid-template-columns:1fr } }
+
+    .card{
+      display:flex; justify-content:center; align-items:center;
+      padding:16px;
+      background:var(--card-bg);
+      border-radius:var(--radius);
+      box-shadow:0 8px 18px rgba(0,0,0,.15), 0 3px 6px rgba(0,0,0,.08);
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .card:hover{ transform:scale(1.04); box-shadow:0 12px 24px rgba(0,0,0,.18); }
+    .card:active{ transform:scale(.97); }
+
+    img.icon{ width:min(240px,60vmin); height:auto; user-select:none; -webkit-user-drag:none }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="grid" class="grid" aria-label="icon grid">
+      <div class="card"><img id="img1" class="icon" src="img/1.png"  alt=""></div>
+      <div class="card"><img id="img2" class="icon" src="img/3.png"  alt=""></div>
+      <div class="card"><img id="img3" class="icon" src="img/5.png"  alt=""></div>
+      <div class="card"><img id="img4" class="icon" src="img/7.png"  alt=""></div>
+      <div class="card"><img id="img5" class="icon" src="img/9.png"  alt=""></div>
+      <div class="card"><img id="img6" class="icon" src="img/11.png" alt=""></div>
+      <div class="card"><img id="img7" class="icon" src="img/13.png" alt=""></div>
+      <div class="card"><img id="img8" class="icon" src="img/15.png" alt=""></div>
+      <div class="card"><img id="img9" class="icon" src="img/17.png" alt=""></div>
+    </section>
+  </main>
+
+  <script>
+    var soundOn = true;
+
+    var ic1_on = new buzz.sound('sound/ic1_on.mp3');
+    var ic1_off = new buzz.sound('sound/ic1_off.mp3');
+    var ic2_on = new buzz.sound('sound/ic2_on.mp3');
+    var ic2_off = new buzz.sound('sound/ic2_off.mp3');
+    var ic3_on = new buzz.sound('sound/ic3_on.mp3');
+    var ic3_off = new buzz.sound('sound/ic3_off.mp3');
+    var ic4_on = new buzz.sound('sound/ic4_on.mp3');
+    var ic4_off = new buzz.sound('sound/ic4_off.mp3');
+    var ic5_on = new buzz.sound('sound/ic5_on.mp3');
+    var ic5_off = new buzz.sound('sound/ic5_off.mp3');
+    var ic6_on = new buzz.sound('sound/ic6_on.mp3');
+    var ic6_off = new buzz.sound('sound/ic6_on.mp3'); 
+    var ic7_on = new buzz.sound('sound/ic7_on.mp3');
+    var ic7_off = new buzz.sound('sound/ic7_off.mp3');
+    var ic8_on = new buzz.sound('sound/ic8_on.mp3');
+    var ic8_off = new buzz.sound('sound/ic8_off.mp3');
+    var ic9_on = new buzz.sound('sound/ic9_on.mp3');
+    var ic9_off = new buzz.sound('sound/ic9_off.mp3');
+
+    var isAltBg = false;
+    var originalBg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    var altBg = '#fef696';
+
+    function toggleBackground(){
+      isAltBg = !isAltBg;
+      document.body.style.backgroundColor = isAltBg ? altBg : originalBg;
+    }
+
+    window.onload = function(){
+      document.getElementById('img1').addEventListener('click', function(){
+        if (this.src.includes('img/1.png')) { this.src='img/2.png'; if (soundOn) ic1_on.play(); }
+        else { this.src='img/1.png'; if (soundOn) ic1_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img2').addEventListener('click', function(){
+        if (this.src.includes('img/3.png')) { this.src='img/4.png'; if (soundOn) ic2_on.play(); }
+        else { this.src='img/3.png'; if (soundOn) ic2_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img3').addEventListener('click', function(){
+        if (this.src.includes('img/5.png')) { this.src='img/6.png'; if (soundOn) ic3_on.play(); }
+        else { this.src='img/5.png'; if (soundOn) ic3_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img4').addEventListener('click', function(){
+        if (this.src.includes('img/7.png')) { this.src='img/8.png'; if (soundOn) ic4_on.play(); }
+        else { this.src='img/7.png'; if (soundOn) ic4_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img5').addEventListener('click', function(){
+        if (this.src.includes('img/9.png')) { this.src='img/10.png'; if (soundOn) ic5_on.play(); }
+        else { this.src='img/9.png'; if (soundOn) ic5_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img6').addEventListener('click', function(){
+        if (this.src.includes('img/11.png')) { this.src='img/12.png'; if (soundOn) ic6_on.play(); }
+        else { this.src='img/11.png'; if (soundOn) ic6_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img7').addEventListener('click', function(){
+        if (this.src.includes('img/13.png')) { this.src='img/14.png'; if (soundOn) ic7_on.play(); }
+        else { this.src='img/13.png'; if (soundOn) ic7_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img8').addEventListener('click', function(){
+        if (this.src.includes('img/15.png')) { this.src='img/16.png'; if (soundOn) ic8_on.play(); }
+        else { this.src='img/15.png'; if (soundOn) ic8_off.play(); }
+        toggleBackground();
+      });
+      document.getElementById('img9').addEventListener('click', function(){
+        if (this.src.includes('img/17.png')) { this.src='img/18.png'; if (soundOn) ic9_on.play(); }
+        else { this.src='img/17.png'; if (soundOn) ic9_off.play(); }
+        toggleBackground();
+      });
+    };
+  </script>
+</body>
+</html>
